@@ -28,42 +28,44 @@ export default function Faq() {
   const [open, setOpen] = useState<string>("one");
 
   return (
-    <section className="faq-7 section section-padding-top-bottom">
-      <img src="/assets/images/page-7/faq/faq-bg-shape.png" alt="faq-bg-shape" className="bg-shape" />
-      <div className="container">
-        <div className="flex flex-wrap">
-          <div className="w-auto mx-auto">
-            <div className="section-header">
-              <span className=" text-md  capitalize text-white opacity-75">Frequently Asked Questions</span>
-              <h2 className="section-title split-text effect-blur-fade">YOU ASKED, WE ANSWERED</h2>
-              <p>We offer you a comprehensive range of digital marketing services designed.</p>
+    <div className=" relative px-[.5rem] w-screen h-full">
+      <section className="faq-7 section section-padding-top-bottom">
+        <img src="/assets/images/page-7/faq/faq-bg-shape.png" alt="faq-bg-shape" className="bg-shape" />
+        <div className="container">
+          <div className="flex flex-wrap">
+            <div className="w-auto mx-auto">
+              <div className="section-header">
+                <span className=" text-md  capitalize text-white opacity-75">Frequently Asked Questions</span>
+                <h2 className="section-title split-text effect-blur-fade">YOU ASKED, WE ANSWERED</h2>
+                <p>We offer you a comprehensive range of digital marketing services designed.</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="flex flex-wrap row-padding-top">
-          <div className="w-full">
-            <div className="faq-7__accordion accordion" id="accordionExample">
-              {faqs.map((faq, i) => (
-                <div key={faq.id} className="accordion-item fade-anim" data-delay={0.45 + i * 0.15}>
-                  <h5 className="accordion-header">
-                    <button
-                      className={`accordion-button${open === faq.id ? "" : " collapsed"}`}
-                      type="button"
-                      onClick={() => setOpen(open === faq.id ? "" : faq.id)}
-                      aria-expanded={open === faq.id}
-                    >
-                      {faq.question}
-                    </button>
-                  </h5>
-                  <div className={`accordion-collapse collapse${open === faq.id ? " show" : ""}`}>
-                    <div className="accordion-body">{faq.answer}</div>
+          <div className="flex flex-wrap row-padding-top">
+            <div className="w-full">
+              <div className="faq-7__accordion accordion" id="accordionExample">
+                {faqs.map((faq, i) => (
+                  <div key={faq.id} className="accordion-item fade-anim" data-delay={0.45 + i * 0.15}>
+                    <h5 className="accordion-header">
+                      <button
+                        className={`accordion-button${open === faq.id ? "" : " collapsed"}`}
+                        type="button"
+                        onClick={() => setOpen(open === faq.id ? "" : faq.id)}
+                        aria-expanded={open === faq.id}
+                      >
+                        {faq.question}
+                      </button>
+                    </h5>
+                    <div className={`accordion-collapse collapse${open === faq.id ? " show" : ""}`}>
+                      <div className="accordion-body">{faq.answer}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
