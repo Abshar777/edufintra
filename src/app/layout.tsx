@@ -15,14 +15,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/assets/images/favicon.png" type="image/x-icon" />
+        <link rel="icon" href="/logo-w.png" type="image/x-icon" />
         <link rel="stylesheet" href="/assets/css/plugins.css" />
         <link rel="stylesheet" href="/assets/css/style.css" />
       </head>
       <body className="modern-agency">
         {children}
 
-          {/* GSAP vendor scripts */}
+        {/* GSAP vendor scripts */}
         <Script src="/assets/js/vendor/gsap.min.js" strategy="beforeInteractive" />
         <Script src="/assets/js/vendor/ScrollTrigger.min.js" strategy="beforeInteractive" />
         <Script src="/assets/js/vendor/ScrollSmoother.min.js" strategy="beforeInteractive" />
